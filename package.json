@@ -7,7 +7,7 @@
   "type": "commonjs",
   "engines": { "node": ">=24.18.0 <25" },
   "scripts": {
-    "typecheck": "node --check src/release-seal.cjs && node --check cli.cjs",
+    "typecheck": "node --check src/release-seal.cjs && node --check cli.cjs && node --check quantum-twin.compatibility.mjs",
     "test": "node --test"
   }
 }

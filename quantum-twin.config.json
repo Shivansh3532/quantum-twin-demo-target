@@ -5,14 +5,14 @@
   "includedSourceGlobs": ["src/*.cjs", "src/**/*.cjs", "*.cjs", "test/*.cjs", "test/**/*.cjs"],
   "excludedGlobs": [],
   "writablePaths": ["src/release-seal.cjs"],
-  "protectedPaths": ["package.json", "package-lock.json", "cli.cjs", "test/release-seal.test.cjs", "quantum-twin.config.json", "quantum-twin.compatibility.cjs"],
+  "protectedPaths": ["package.json", "package-lock.json", "cli.cjs", "test/release-seal.test.cjs", "quantum-twin.config.json", "quantum-twin.compatibility.mjs"],
   "packageManager": "npm",
   "commands": {
     "install": ["npm", "ci", "--ignore-scripts", "--offline"],
     "typecheck": ["npm", "run", "typecheck"],
     "test": ["npm", "test"]
   },
-  "compatibilityHarness": "quantum-twin.compatibility.cjs",
+  "compatibilityHarness": "quantum-twin.compatibility.mjs",
   "legacyCompatibilityRequired": true,
   "target": { "primitive": "ml-dsa-65", "context": "quantum-twin:release-seal:v1" },
   "dependencyPolicy": "forbid",
