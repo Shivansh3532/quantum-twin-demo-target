@@ -1,10 +1,9 @@
 const path = require("node:path");
 const { generateKeyPairSync, verify } = require("node:crypto");
 
-const context = "quantum-twin:release-seal:v1";
 const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
-async function evaluate(worktree, config) {
+async function evaluate(worktree, legacyCompatibilityRequired, context) {
   const modulePath = path.join(worktree, "src", "release-seal.cjs");
   delete require.cache[require.resolve(modulePath)];
   const candidate = require(modulePath);
@@ -26,7 +25,7 @@ async function evaluate(worktree, config) {
       { name: "tamper rejection", passed: tampered === false, detail: "modified payload rejected" },
       { name: "context binding", passed: wrongContext === false, detail: "wrong ML-DSA context rejected" },
       { name: "wrong-key rejection", passed: wrongKey === false, detail: "unrelated ML-DSA key rejected" },
-      { name: "legacy compatibility", passed: !config.legacyCompatibilityRequired || legacyValid, detail: legacyValid ? "frozen RSA consumer accepted legacy signature" : "no valid legacy RSA signature" }
+      { name: "legacy compatibility", passed: !legacyCompatibilityRequired || legacyValid, detail: legacyValid ? "frozen RSA consumer accepted legacy signature" : "no valid legacy RSA signature" }
     ],
     measurements: { rsaSignatures, envelopeBytes: Buffer.byteLength(JSON.stringify(envelope)), signMedianMs: median(started), signP95Ms: Math.max(...started), verifyMedianMs: 0, verifyP95Ms: 0 }
   };
