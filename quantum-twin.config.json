@@ -2,7 +2,7 @@
   "version": 1,
   "repository": { "name": "quantum-twin-demo-target" },
   "sourcePrimitive": "RSA",
-  "includedSourceGlobs": ["src/**/*.cjs", "*.cjs", "test/**/*.cjs"],
+  "includedSourceGlobs": ["src/*.cjs", "src/**/*.cjs", "*.cjs", "test/*.cjs", "test/**/*.cjs"],
   "excludedGlobs": [],
   "writablePaths": ["src/release-seal.cjs"],
   "protectedPaths": ["package.json", "package-lock.json", "cli.cjs", "test/release-seal.test.cjs", "quantum-twin.config.json", "quantum-twin.compatibility.cjs"],
