@@ -1,0 +1,13 @@
+{
+  "name": "quantum-twin-demo-target",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent release-artifact signing CLI used to demonstrate evidence-backed migration",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=24.18.0 <25" },
+  "scripts": {
+    "typecheck": "node --check src/release-seal.cjs && node --check cli.cjs",
+    "test": "node --test"
+  }
+}

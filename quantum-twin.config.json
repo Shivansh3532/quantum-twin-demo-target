@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "repository": { "name": "quantum-twin-demo-target" },
+  "sourcePrimitive": "RSA",
+  "includedSourceGlobs": ["src/**/*.cjs", "*.cjs", "test/**/*.cjs"],
+  "excludedGlobs": [],
+  "writablePaths": ["src/release-seal.cjs"],
+  "protectedPaths": ["package.json", "package-lock.json", "cli.cjs", "test/release-seal.test.cjs", "quantum-twin.config.json", "quantum-twin.compatibility.cjs"],
+  "packageManager": "npm",
+  "commands": {
+    "install": ["npm", "ci", "--ignore-scripts", "--offline"],
+    "typecheck": ["npm", "run", "typecheck"],
+    "test": ["npm", "test"]
+  },
+  "compatibilityHarness": "quantum-twin.compatibility.cjs",
+  "legacyCompatibilityRequired": true,
+  "target": { "primitive": "ml-dsa-65", "context": "quantum-twin:release-seal:v1" },
+  "dependencyPolicy": "forbid",
+  "timeouts": { "scanMs": 30000, "commandMs": 120000, "candidateMs": 600000 },
+  "limits": { "maxFiles": 500, "maxFileBytes": 1000000, "maxTotalBytes": 10000000 }
+}
